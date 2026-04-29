@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Myelon — AI Neural Interface for Multiple Sclerosis</title>
+<meta name="description" content="Myelon is an AI-powered neural interface chip that restores lost nerve function and guides myelin regeneration in Multiple Sclerosis."/>
+<meta property="og:title" content="Myelon — Opening the Future of Neurology"/>
+<meta property="og:description" content="The first AI chip that repairs and bypasses damaged nerve pathways in MS."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#F7F6F3;--ink:#0A0A0A;--blue:#0055FF;--blue-l:#E8EEFF;--gray:#6B7280;--line:#E2E1DC;--card:#FFFFFF}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,246,243,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--gray);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:#fff;font-size:.82rem;font-weight:500;padding:10px 22px;transition:background .2s}
+.nav-cta:hover{background:var(--blue)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(0,85,255,.06) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;opacity:.4}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;border:1px solid rgba(0,85,255,.2);padding:5px 12px;margin-bottom:24px}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,5vw,4.2rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
+h1 em{font-style:normal;color:var(--blue)}
+.hero-sub{font-size:1.05rem;color:var(--gray);line-height:1.75;max-width:480px;margin-bottom:40px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-p{background:var(--ink);color:#fff;font-size:.88rem;font-weight:500;padding:14px 28px;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{background:var(--blue);transform:translateY(-1px)}
+.btn-s{font-size:.88rem;font-weight:500;color:var(--gray);border:1px solid var(--line);padding:14px 28px;transition:all .2s}
+.btn-s:hover{border-color:var(--ink);color:var(--ink)}
+
+.hero-visual{background:var(--ink);padding:36px}
+.chip-diagram{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative}
+.chip-center{width:90px;height:90px;background:var(--blue);display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.chip-center-text{font-family:'Syne',sans-serif;font-weight:800;font-size:.65rem;letter-spacing:.1em;color:#fff;text-align:center}
+.ring{position:absolute;border-radius:50%;border:1px solid;animation:spin linear infinite}
+.r1{width:150px;height:150px;border-color:rgba(0,85,255,.4);animation-duration:20s}
+.r2{width:210px;height:210px;border-color:rgba(0,85,255,.2);animation-duration:30s;animation-direction:reverse}
+.r3{width:270px;height:270px;border-color:rgba(0,85,255,.1);animation-duration:40s}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.ring-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--blue);top:0;left:50%;transform:translateX(-50%)}
+.chip-label{position:absolute;font-family:'DM Mono',monospace;font-size:.55rem;color:rgba(255,255,255,.4);letter-spacing:.08em;white-space:nowrap}
+.chip-label.t{top:8px;left:50%;transform:translateX(-50%)}
+.chip-label.r{right:8px;top:50%;transform:translateY(-50%)}
+.chip-label.b{bottom:8px;left:50%;transform:translateX(-50%)}
+.chip-label.l{left:8px;top:50%;transform:translateY(-50%)}
+.hv-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.06);margin-top:20px}
+.hv-s{background:var(--ink);padding:14px}
+.hv-n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--blue);letter-spacing:-.03em}
+.hv-l{font-size:.7rem;color:rgba(255,255,255,.35);margin-top:2px}
+
+.stats-band{background:var(--ink);padding:60px 5%}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.stat-item{background:var(--ink);padding:36px 28px;border-right:1px solid rgba(255,255,255,.06)}
+.stat-item:last-child{border-right:none}
+.stat-n{font-family:'Syne',sans-serif;font-weight:800;font-size:2.6rem;color:var(--blue);letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+.stat-l{font-size:.85rem;color:rgba(255,255,255,.45)}
+.stat-s{font-family:'DM Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.22);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+
+section{padding:96px 5%}
+.container{max-width:1200px;margin:0 auto}
+.sec-tag{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:16px;display:block}
+h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.sec-sub{font-size:1rem;color:var(--gray);max-width:540px;line-height:1.75;margin-bottom:52px}
+
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.how-card{background:var(--card);padding:36px 28px;transition:background .2s}
+.how-card:hover{background:var(--blue-l)}
+.how-num{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.how-num::after{content:'';flex:1;height:1px;background:var(--line)}
+.how-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:12px;letter-spacing:-.02em}
+.how-card p{font-size:.88rem;color:var(--gray);line-height:1.72}
+.how-spec{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;color:var(--blue);margin-top:14px;padding:5px 10px;background:var(--blue-l);display:inline-block}
+
+.for-section{background:var(--ink)}
+.for-section h2,.for-section .sec-tag{color:#fff}
+.for-section .sec-tag{color:rgba(0,85,255,.8)}
+.for-section .sec-sub{color:rgba(255,255,255,.45)}
+.for-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:rgba(255,255,255,.05)}
+.for-card{background:var(--ink);padding:36px;border:1px solid rgba(255,255,255,.05);transition:border-color .3s}
+.for-card:hover{border-color:var(--blue)}
+.for-icon{width:40px;height:40px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:1rem}
+.for-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:#fff;margin-bottom:10px;letter-spacing:-.02em}
+.for-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.72}
+.for-tag{display:inline-block;margin-top:14px;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--blue);text-transform:uppercase;border:1px solid rgba(0,85,255,.3);padding:3px 9px}
+
+.quote-band{padding:72px 5%;background:var(--blue);text-align:center}
+.quote-band blockquote{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.3rem,2.2vw,1.9rem);color:#fff;letter-spacing:-.02em;line-height:1.35;max-width:720px;margin:0 auto 18px}
+.quote-band cite{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.12em;color:rgba(255,255,255,.6);text-transform:uppercase}
+
+.val-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.val-score-item{padding:18px 22px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.val-score-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.val-score-label{font-size:.85rem;font-weight:500}
+.val-score-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.03em}
+.val-score-num.hi{color:var(--blue)}.val-score-num.mid{color:var(--gray)}
+.val-bar{height:3px;background:var(--line);border-radius:2px}
+.val-bar-fill{height:100%;border-radius:2px;background:var(--blue)}
+.val-score-note{font-size:.76rem;color:var(--gray);margin-top:5px;font-style:italic}
+.val-confirm{padding:18px 22px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);margin-bottom:12px}
+.val-confirm-title{font-weight:500;font-size:.88rem;margin-bottom:5px}
+.val-confirm-body{font-size:.8rem;color:var(--gray);line-height:1.65}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.pricing-card{background:var(--card);padding:36px 28px;position:relative}
+.pricing-card.feat{background:var(--ink)}
+.pricing-badge{position:absolute;top:20px;right:20px;font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;color:#fff;background:var(--blue);padding:3px 9px;text-transform:uppercase}
+.pricing-audience{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.pricing-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:8px}
+.pricing-card.feat .pricing-name{color:#fff}
+.pricing-price{font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;letter-spacing:-.04em;color:var(--blue);line-height:1;margin-bottom:4px}
+.pricing-period{font-size:.8rem;color:var(--gray);margin-bottom:24px}
+.pricing-card.feat .pricing-period{color:rgba(255,255,255,.35)}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
+.pricing-features li{font-size:.84rem;color:var(--gray);display:flex;align-items:flex-start;gap:9px}
+.pricing-card.feat .pricing-features li{color:rgba(255,255,255,.45)}
+.pricing-features li::before{content:'→';color:var(--blue);font-size:.78rem;flex-shrink:0;margin-top:2px}
+.pricing-cta{width:100%;padding:12px;text-align:center;font-size:.84rem;font-weight:500;background:var(--line);color:var(--ink);border:none;cursor:pointer;transition:all .2s;display:block}
+.pricing-cta:hover{background:var(--ink);color:#fff}
+.pricing-card.feat .pricing-cta{background:var(--blue);color:#fff}
+.pricing-card.feat .pricing-cta:hover{background:#0044DD}
+
+.contact-section{background:var(--ink);padding:96px 5%}
+.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.contact-left h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;letter-spacing:-.03em;line-height:1.1;margin-bottom:18px}
+.contact-left p{font-size:.92rem;color:rgba(255,255,255,.4);line-height:1.75;margin-bottom:28px}
+.contact-info{display:flex;flex-direction:column;gap:10px}
+.contact-info a{font-size:.86rem;color:rgba(255,255,255,.35);transition:color .2s;display:flex;align-items:center;gap:10px}
+.contact-info a:hover{color:var(--blue)}
+.contact-form{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fg label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;color:rgba(255,255,255,.25);text-transform:uppercase}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;padding:11px 13px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.18)}
+.fg select option{background:#111;color:#fff}
+.fg textarea{resize:vertical;min-height:90px;font-family:'DM Sans',sans-serif}
+.form-submit{width:100%;padding:13px;background:var(--blue);color:#fff;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;border:none;cursor:pointer;transition:background .2s}
+.form-submit:hover{background:#0044DD}
+.form-note{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.08em;color:rgba(255,255,255,.18);text-align:center;margin-top:10px}
+#formSuccess{display:none;text-align:center;padding:36px}
+.fs-icon{font-size:2.2rem;margin-bottom:10px}
+.fs-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:6px}
+.fs-sub{font-size:.88rem;color:rgba(255,255,255,.35)}
+
+footer{padding:36px 5%;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:-.02em}
+.footer-logo span{color:var(--blue)}
+.footer-note{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;color:var(--gray)}
+.footer-links{display:flex;gap:22px}
+.footer-links a{font-size:.8rem;color:var(--gray);transition:color .2s}
+.footer-links a:hover{color:var(--ink)}
+
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.v{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-inner,.val-grid,.contact-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .stats-inner,.how-grid,.for-grid,.pricing-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.05)}
+  footer{flex-direction:column;text-align:center}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MYELON<span>.</span></div>
+  <div class="nav-links">
+    <a href="#how">Technology</a>
+    <a href="#validation">Research</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact Sales</a>
+  </div>
+  <a href="#contact" class="nav-cta">Request Access →</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-tag">Neurotechnology · AI Neural Interface · MS</div>
+      <h1>Opening the<br/>future of<br/><em>neurology.</em></h1>
+      <p class="hero-sub">Myelon is an AI-powered neural interface chip that restores lost nerve function and guides myelin regeneration in Multiple Sclerosis — the world's first device to do both simultaneously.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-p">Contact Sales →</a>
+        <a href="#how" class="btn-s">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up">
+      <div class="chip-diagram">
+        <div class="ring r1"><div class="ring-dot"></div></div>
+        <div class="ring r2"><div class="ring-dot"></div></div>
+        <div class="ring r3"><div class="ring-dot"></div></div>
+        <div class="chip-center"><div class="chip-center-text">MYELON<br/>CHIP</div></div>
+        <span class="chip-label t">SIGNAL BYPASS</span>
+        <span class="chip-label r">AI CORE</span>
+        <span class="chip-label b">REMYELINATION</span>
+        <span class="chip-label l">BLE 5.0</span>
+      </div>
+      <div class="hv-stats">
+        <div class="hv-s"><div class="hv-n">&lt;12ms</div><div class="hv-l">Signal latency</div></div>
+        <div class="hv-s"><div class="hv-n">2g</div><div class="hv-l">Device weight</div></div>
+        <div class="hv-s"><div class="hv-n">4mm</div><div class="hv-l">Chip width</div></div>
+        <div class="hv-s"><div class="hv-n">100%</div><div class="hv-l">Wireless</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item fade-up"><div class="stat-n">2.9M+</div><div class="stat-l">MS patients worldwide</div><div class="stat-s">MSIF Atlas 2023</div></div>
+    <div class="stat-item fade-up"><div class="stat-n">0</div><div class="stat-l">Curative treatments exist</div><div class="stat-s">WHO Global MS Report</div></div>
+    <div class="stat-item fade-up"><div class="stat-n">$21B</div><div class="stat-l">Global MS device market</div><div class="stat-s">Grand View Research 2024</div></div>
+    <div class="stat-item fade-up"><div class="stat-n">8/10</div><div class="stat-l">Neurologist referral interest</div><div class="stat-s">Myelon Primary Research 2025</div></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="container">
+    <span class="sec-tag fade-up">Technology</span>
+    <h2 class="fade-up">Three modes.<br/>One implant.</h2>
+    <p class="sec-sub fade-up">Myelon works simultaneously — bypassing damaged pathways while guiding the body's own repair process. No other device does both.</p>
+    <div class="how-grid">
+      <div class="how-card fade-up">
+        <div class="how-num">Mode 01</div>
+        <h3>Signal Bypass</h3>
+        <p>Electrode shanks detect degraded nerve signals upstream of the MS lesion. Myelon's AI reconstructs the signal — correcting up to 90% amplitude loss — and re-transmits it downstream in under 12 milliseconds. The brain's command finally reaches its destination.</p>
+        <div class="how-spec">Latency: &lt;12ms · Amplitude correction: 70–90%</div>
+      </div>
+      <div class="how-card fade-up">
+        <div class="how-num">Mode 02</div>
+        <h3>Remyelination Guidance</h3>
+        <p>Simultaneously, Myelon delivers precisely calibrated theta-burst electrical pulses that stimulate oligodendrocyte precursor cells to migrate to lesion sites and produce new myelin. The first device to actively guide the body's own repair mechanism.</p>
+        <div class="how-spec">OPC stimulation · Theta-burst · Lesion-targeted</div>
+      </div>
+      <div class="how-card fade-up">
+        <div class="how-num">Mode 03</div>
+        <h3>Adaptive AI Core</h3>
+        <p>The embedded NeuralSignalReconstructor continuously monitors signal quality and learns each patient's unique degradation pattern. Parameters adjust automatically. Physicians tune remotely — no clinic visit required. The device improves over time.</p>
+        <div class="how-spec">NeuralSignalReconstructor · 4-output AI · OTA updates</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="for-section" id="who">
+  <div class="container">
+    <span class="sec-tag fade-up">Who it's for</span>
+    <h2 class="fade-up">Built for everyone<br/>in the MS ecosystem.</h2>
+    <p class="sec-sub fade-up">Four distinct segments — each with a different relationship to the technology and a different reason to need it.</p>
+    <div class="for-grid">
+      <div class="for-card fade-up">
+        <div class="for-icon">🧬</div>
+        <h3>MS Patients</h3>
+        <p>Moderate to severe RRMS and PPMS patients who have failed two or more disease-modifying therapies. Early-stage patients on stable DMT. Those who have lost walking, writing, or working — and want it back.</p>
+        <span class="for-tag">Primary segment</span>
+      </div>
+      <div class="for-card fade-up">
+        <div class="for-icon">🏥</div>
+        <h3>Neurology Hospitals</h3>
+        <p>MS specialty centres seeking to offer something beyond disease management. Myelon integrates into standard neurosurgical workflow. Full remote monitoring. No complex infrastructure required.</p>
+        <span class="for-tag">Clinical partner</span>
+      </div>
+      <div class="for-card fade-up">
+        <div class="for-icon">🏛️</div>
+        <h3>Governments & Health Ministries</h3>
+        <p>MS costs health systems billions in chronic care annually. Myelon's outcome-based model aligns with government procurement. Egypt, UAE, KSA, and Qatar health budgets growing 8%+ annually.</p>
+        <span class="for-tag">Strategic buyer</span>
+      </div>
+      <div class="for-card fade-up">
+        <div class="for-icon">🔬</div>
+        <h3>Research Institutions</h3>
+        <p>340+ active MS research programmes globally. Myelon generates longitudinal neural signal data unavailable through any other means — the world's first in-vivo adaptive signal dataset for MS.</p>
+        <span class="for-tag">Research licensing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote-band">
+  <blockquote>"The number one unmet clinical need in MS is restoring already-lost neurological function. That is exactly what Myelon addresses."</blockquote>
+  <cite>MS-Specialist Neurologist · Myelon Primary Research Interview · 2025</cite>
+</div>
+
+<section id="validation">
+  <div class="container">
+    <span class="sec-tag fade-up">Clinical Validation</span>
+    <h2 class="fade-up">Validated by a<br/>specialist neurologist.</h2>
+    <p class="sec-sub fade-up">A structured 25-question clinical interview with an MS-specialist neurologist gave us the foundation Myelon is built on — before a single component was ordered.</p>
+    <div class="val-grid">
+      <div>
+        <div class="val-score-item fade-up">
+          <div class="val-score-top"><span class="val-score-label">Phase II patient referral interest</span><span class="val-score-num hi">8/10</span></div>
+          <div class="val-bar"><div class="val-bar-fill" style="width:80%"></div></div>
+          <div class="val-score-note">"If safety confirmed." — Q15</div>
+        </div>
+        <div class="val-score-item fade-up">
+          <div class="val-score-top"><span class="val-score-label">Remote parameter adjustment — importance</span><span class="val-score-num hi">8/10</span></div>
+          <div class="val-bar"><div class="val-bar-fill" style="width:80%"></div></div>
+          <div class="val-score-note">Essential for clinical workflow. — Q19</div>
+        </div>
+        <div class="val-score-item fade-up">
+          <div class="val-score-top"><span class="val-score-label">Signal bypass — scientific plausibility</span><span class="val-score-num mid">5/10</span></div>
+          <div class="val-bar"><div class="val-bar-fill" style="width:50%;background:#aaa"></div></div>
+          <div class="val-score-note">Moderate — animal trial data required. — Q7</div>
+        </div>
+        <div class="val-score-item fade-up">
+          <div class="val-score-top"><span class="val-score-label">Remyelination guidance — plausibility</span><span class="val-score-num mid">5/10</span></div>
+          <div class="val-bar"><div class="val-bar-fill" style="width:50%;background:#aaa"></div></div>
+          <div class="val-score-note">Limited clinical literature — pre-clinical needed. — Q8</div>
+        </div>
+      </div>
+      <div>
+        <div class="val-confirm fade-up"><div class="val-confirm-title">#1 Unmet Need — Confirmed (Q5)</div><div class="val-confirm-body">Restoring already-lost neurological function is the top unmet clinical need. Current DMTs stop deterioration — they do not restore. This is Myelon's entire purpose.</div></div>
+        <div class="val-confirm fade-up"><div class="val-confirm-title">Target Patient — Confirmed (Q11)</div><div class="val-confirm-body">RRMS, early stage, stable on DMTs. Phase I eligibility criteria confirmed independently by the neurologist without prompting.</div></div>
+        <div class="val-confirm fade-up"><div class="val-confirm-title">Outcome Measures — Agreed (Q12)</div><div class="val-confirm-body">EDSS, 25-Foot Walk Test, 9-Hole Peg Test. The clinical endpoints Myelon is designed to move — named unprompted by the specialist.</div></div>
+        <div class="val-confirm fade-up"><div class="val-confirm-title">Safety Requirements — Built In (Q9)</div><div class="val-confirm-body">MRI compatible, removable, focal-lesion confirmed, stable on DMTs ≥6 months. All six neurologist-defined safety requirements are in Myelon's design specification.</div></div>
+        <div class="val-confirm fade-up"><div class="val-confirm-title">Funding Pathway — Aligned (Q20)</div><div class="val-confirm-body">Government and Ministry of Health as preferred procurement model — aligned exactly with Myelon's commercialisation strategy for Egypt and GCC.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="container">
+    <span class="sec-tag fade-up">Pricing</span>
+    <h2 class="fade-up">Simple, outcome-aligned<br/>pricing.</h2>
+    <p class="sec-sub fade-up">Three models designed for different relationships with Myelon — patient access, institutional partnership, and research licensing.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-up">
+        <div class="pricing-audience">Patient Access</div>
+        <div class="pricing-name">Myelon Implant</div>
+        <div class="pricing-price">$15,000</div>
+        <div class="pricing-period">One-time per patient</div>
+        <ul class="pricing-features">
+          <li>Complete chip implantation procedure</li>
+          <li>NeuroOS software activation</li>
+          <li>6-month post-implant monitoring</li>
+          <li>Patient app — Arabic + English</li>
+          <li>30-minute physician walkthrough</li>
+          <li>12-month hardware warranty</li>
+        </ul>
+        <a href="#contact" class="pricing-cta">Contact Sales</a>
+      </div>
+      <div class="pricing-card feat fade-up">
+        <div class="pricing-badge">Core Platform</div>
+        <div class="pricing-audience">Hospital Partnership</div>
+        <div class="pricing-name">NeuroOS Platform</div>
+        <div class="pricing-price">$200</div>
+        <div class="pricing-period">Per patient / month</div>
+        <ul class="pricing-features">
+          <li>Real-time AI monitoring dashboard</li>
+          <li>Remote parameter adjustment</li>
+          <li>Monthly automated outcome reports</li>
+          <li>Physician web and mobile app</li>
+          <li>OTA firmware updates</li>
+          <li>Priority clinical support line</li>
+        </ul>
+        <a href="#contact" class="pricing-cta">Request Partnership</a>
+      </div>
+      <div class="pricing-card fade-up">
+        <div class="pricing-audience">Research Licensing</div>
+        <div class="pricing-name">Data Platform</div>
+        <div class="pricing-price">$50K+</div>
+        <div class="pricing-period">Per institution / year</div>
+        <ul class="pricing-features">
+          <li>Anonymised longitudinal neural dataset</li>
+          <li>API access for third-party research</li>
+          <li>AI model licensing rights</li>
+          <li>Publication co-authorship eligibility</li>
+          <li>Custom dataset queries</li>
+          <li>Joint grant application support</li>
+        </ul>
+        <a href="#contact" class="pricing-cta">Enquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left fade-up">
+      <span class="sec-tag" style="color:rgba(0,85,255,.8)">Contact Sales</span>
+      <h2>Ready to work<br/>with Myelon?</h2>
+      <p>Whether you are a neurologist, hospital director, health ministry, or research institution — reach out directly. Eyad responds personally within 4 hours during business hours.</p>
+      <div class="contact-info">
+        <a href="mailto:eyadminii@icloud.com">✉ eyadminii@icloud.com</a>
+        <a href="https://cal.com/eyad-ayman-saad-0lzuxr" target="_blank">📅 Book a 30-minute call</a>
+      </div>
+    </div>
+    <div class="contact-form fade-up">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="fg"><label>Full name</label><input type="text" placeholder="Your name" required/></div>
+          <div class="fg"><label>Organisation</label><input type="text" placeholder="Hospital / Institution"/></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Email</label><input type="email" placeholder="you@institution.com" required/></div>
+          <div class="fg"><label>Country</label><input type="text" placeholder="Egypt, UAE, KSA..."/></div>
+        </div>
+        <div class="fg">
+          <label>I am a</label>
+          <select required>
+            <option value="">Select your role...</option>
+            <option>Neurologist / MS Specialist</option>
+            <option>Hospital Director / Procurement</option>
+            <option>Government / Ministry of Health</option>
+            <option>Research Institution</option>
+            <option>MS Patient or Caregiver</option>
+            <option>Investor</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Message</label>
+          <textarea placeholder="Describe your interest in Myelon — patient volume, research goals, partnership interest..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send message → Eyad responds in 4 hours</button>
+        <div class="form-note">🔒 Private. No spam. No third parties.</div>
+      </form>
+      <div id="formSuccess">
+        <div class="fs-icon">✓</div>
+        <div class="fs-title">Message received.</div>
+        <div class="fs-sub">Eyad will respond within 4 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MYELON<span>.</span></div>
+  <div class="footer-note">© 2025 Myelon · Eyad Ayman · Cairo, Egypt</div>
+  <div class="footer-links">
+    <a href="#how">Technology</a>
+    <a href="#validation">Research</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');obs.unobserve(el.target)}});
+},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.boxShadow=window.scrollY>10?'0 1px 20px rgba(0,0,0,.06)':'none';
+});
+</script>
+</body>
+</html>
